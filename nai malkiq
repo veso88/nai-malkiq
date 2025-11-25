@@ -1,0 +1,26 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int n = int.Parse(Console.ReadLine());
+        double minLength = double.MaxValue;
+
+        for (int i = 0; i < n; i++)
+        {
+            string[] parts = Console.ReadLine().Split();
+
+            double x = double.Parse(parts[0]);
+            double y = double.Parse(parts[1]);
+            double z = double.Parse(parts[2]);
+
+            double len = Math.Sqrt(x * x + y * y + z * z);
+
+            if (len < minLength)
+                minLength = len;
+        }
+
+        Console.WriteLine(minLength);
+    }
+}
